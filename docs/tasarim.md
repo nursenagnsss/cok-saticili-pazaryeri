@@ -75,7 +75,8 @@ classDiagram
     FixedDiscount ..|> CouponStrategy
     OrderRepositoryInterface ..> Order
     Order *-- OrderItem
-**'''**
+
+
 
 ## 3. Sıralama Diyagramı
 ### 3. Bölüm İçin Kopyalanacak Metin (Sıralama Diyagramı):
