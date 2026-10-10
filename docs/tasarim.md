@@ -16,7 +16,6 @@
 
 ## 2. Sınıf Diyagramı
 
-```mermaid
 classDiagram
     class CheckoutController {
         +checkout() void
@@ -75,7 +74,6 @@ classDiagram
     FixedDiscount ..|> CouponStrategy
     OrderRepositoryInterface ..> Order
     Order *-- OrderItem
-    '''
 ## 3. Sıralama Diyagramı
 ### 3. Bölüm İçin Kopyalanacak Metin (Sıralama Diyagramı):
 ```text
