@@ -75,12 +75,12 @@ classDiagram
     FixedDiscount ..|> CouponStrategy
     OrderRepositoryInterface ..> Order
     Order *-- OrderItem
+
 sequenceDiagram
     participant T as Tarayıcı
     participant C as CheckoutController
     participant S as CheckoutService
     participant R as Repository
-
 
     T->>C: POST /siparis-tamamla
     C->>S: processCheckout(userId)
@@ -97,6 +97,7 @@ sequenceDiagram
         S-->>C: StockException
         C-->>T: Sepete dön + "Sepetinizdeki bir ürün tükendi" hatası
     end
+
 erDiagram
     USERS ||--o{ STORES : "sahiptir (satıcıysa)"
     USERS ||--o{ ORDERS : "sipariş verir"
@@ -158,6 +159,7 @@ erDiagram
         decimal discount_value
         string type "yüzde veya sabit"
     }
+
 flowchart LR
     G[Giriş / Kayıt] --> A[Ana Sayfa - Ürünler]
     A --> S[Sepet]
@@ -167,3 +169,4 @@ flowchart LR
     SP --> R[Satıcı Ciro Raporu]
     A --> YP[Yönetici Paneli - Yalnızca Yöneticiler]
     YP --> K[Kategori/Kupon Yönetimi]
+
