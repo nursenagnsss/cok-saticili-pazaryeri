@@ -63,7 +63,9 @@ classDiagram
         +int product_id
     }
     class Store {
-        +int id
+        sequenceDiagram
+    autonumber
+    Client->>Deposu: POST /siparis-t
         +string name
     }
 
