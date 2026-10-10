@@ -63,9 +63,7 @@ classDiagram
         +int product_id
     }
     class Store {
-        sequenceDiagram
-    autonumber
-    Client->>Deposu: POST /siparis-t
+        +int id
         +string name
     }
 
@@ -77,7 +75,11 @@ classDiagram
     FixedDiscount ..|> CouponStrategy
     OrderRepositoryInterface ..> Order
     Order *-- OrderItem
+```
 
+## 3. Sıralama Diyagramı
+
+```mermaid
 sequenceDiagram
     participant T as Tarayıcı
     participant C as CheckoutController
@@ -87,21 +89,25 @@ sequenceDiagram
     T->>C: POST /siparis-tamamla
     C->>S: processCheckout(userId)
     S->>R: FOR UPDATE ile stok kilitle ve adet kontrol et
-    alt stok yeterli (ürün alınabilir)
+    alt stok yeterli
         S->>S: Sepeti satıcılara göre alt siparişlere böl
         S->>S: Strategy ile kupon indirimini uygula
         S->>R: siparişleri kaydet (transaction commit)
         R-->>S: kaydedildi
         S-->>C: Başarılı
         C-->>T: 302 /basarili + "Siparişiniz alındı"
-    else stok yetersiz (son ürünü başkası aldı)
+    else stok yetersiz
         S->>R: işlemi iptal et (transaction rollback)
         S-->>C: StockException
         C-->>T: Sepete dön + "Sepetinizdeki bir ürün tükendi" hatası
     end
+```
 
+## 4. ER Diyagramı
+
+```mermaid
 erDiagram
-    USERS ||--o{ STORES : "sahiptir (satıcıysa)"
+    USERS ||--o{ STORES : "sahiptir"
     USERS ||--o{ ORDERS : "sipariş verir"
     USERS ||--o{ CART_ITEMS : "sepete ekler"
     STORES ||--o{ PRODUCTS : "satar"
@@ -115,7 +121,7 @@ erDiagram
         int id PK
         string email UK
         string password
-        string role "alıcı, satıcı, yönetici"
+        string role
     }
     STORES {
         int id PK
@@ -159,9 +165,32 @@ erDiagram
         int id PK
         string code UK
         decimal discount_value
-        string type "yüzde veya sabit"
+        string type
     }
+```
+**Veritabanı Tasarım Gerekçemiz ve 3NF Kuralları:**
+Tasarımımızda veri tekrarını önlemek için 3NF (3. Normal Form) kurallarına uyduk.
+1. **1NF:** Hiçbir hücrede birden fazla değer tutmadık (sipariş ürünleri için `order_items` ara tablosunu kurduk).
+2. **2NF:** Her sütun, tablonun ana kimliğine (id) tam bağımlıdır.
+3. **3NF:** Tablolarda ID olmayan sütunlar birbirine bağımlı değildir. Örneğin `products` tablosunda mağaza adı tutmak yerine `store_id` tuttuk, ad `stores` tablosundan geliyor.
 
+## 5. Tasarım Desenleri
+
+**1. Repository Deseni (Zorunlu Desen)**
+-   **Problem:** Veritabanı sorgularının kodun her yerine dağılması ve yönetimin zorlaşması.
+-   **Desen:** Repository: `OrderRepositoryInterface` arayüzü ve `MySqlOrderRepository` sınıfı.
+-   **Alternatif:** Tüm SQL sorgularını Controller veya Service içinde yazmak.
+-   **Neden:** Veritabanı yapısı değiştiğinde sadece repository sınıfını güncelleyerek kodun geri kalanını bozmamak için.
+
+**2. Strategy Deseni (Çekirdek Problem Çözümü)**
+-   **Problem:** Kupon ve kampanya kurallarının (yüzde indirim, sabit indirim, alt limitli indirim vb.) sürekli değişmesi ve artması.
+-   **Desen:** Strategy: `CouponStrategy` arayüzü ile `PercentageDiscount` ve `FixedDiscount` sınıfları.
+-   **Alternatif:** Dev bir if/elseif/switch zinciri kurarak indirim türünü hesaplamak.
+-   **Neden:** Yeni bir indirim türü eklendiğinde mevcut kodlara hiç dokunmadan sadece yeni bir kural sınıfı ekleyebilmek için.
+
+## 6. Arayüz
+**Sayfa Haritamız:**
+```mermaid
 flowchart LR
     G[Giriş / Kayıt] --> A[Ana Sayfa - Ürünler]
     A --> S[Sepet]
@@ -171,4 +200,19 @@ flowchart LR
     SP --> R[Satıcı Ciro Raporu]
     A --> YP[Yönetici Paneli - Yalnızca Yöneticiler]
     YP --> K[Kategori/Kupon Yönetimi]
+```
+*(Not: Çizdiğiniz 5 sayfanın ekran taslağı resimlerini buraya eklemelisiniz)*
 
+## 7. Riskler
+| Risk | Olasılık | Etki | Önlem |
+| :--- | :--- | :--- | :--- |
+| **İki alıcının son kalan 1 ürünü aynı anda almaya çalışması (Stok Yarış Durumu)** | Yüksek | Yüksek | PDO transaction ve FOR UPDATE kilidi kullanarak sipariş anında diğer işlemi bekletmek / reddetmek. |
+| Sepet alt siparişlere bölünürken sistemin çökmesi ve yarısının kaydedilip yarısının kaybolması | Orta | Yüksek | Sepetin tamamını tek bir veritabanı işlemi (transaction) içine alıp, hata anında tüm işlemi iptal (rollback) etmek. |
+| Aynı dosyada aynı satırları değiştirip çakışma (Git Conflict) yaşamamız | Yüksek | Düşük | Ana dala (main) doğrudan yazmak yerine, yeni dallar (branch) açıp Pull Request (PR) ile çalışmak. |
+| Kapsamın büyüyüp sürenin yetmemesi | Yüksek | Orta | Kapsam sınırına uyarak gerçek ödeme ve kargo entegrasyonu yapmamak, sadece simüle etmek. |
+| Yapay zekanın kod üretirken bizim katman kurallarımızı (Controller, Service) bozması | Yüksek | Orta | Yapay zekadan yardım alırken mimari tablomuzu her zaman komutun içine (bağlam olarak) eklemek. |
+| Ekip üyelerinden birinin işini aksatması veya unutması | Orta | Yüksek | GitHub Projects üzerinde Backlog panosu kurarak her işe bir "sorumlu (assignee)" atamak ve süreci takip etmek. |
+
+## 8. Plan
+**Proje Backlog Panomuz:**
+[Buradaki yazıyı silip, GitHub Projects sekmesinden oluşturduğunuz panonun linkini yapıştırın]
