@@ -63,6 +63,7 @@ classDiagram
         +int product_id
     }
     class Store {
+
         +int id
         +string name
     }
