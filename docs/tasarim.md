@@ -75,6 +75,7 @@ classDiagram
     FixedDiscount ..|> CouponStrategy
     OrderRepositoryInterface ..> Order
     Order *-- OrderItem
+'''
 
 
 
