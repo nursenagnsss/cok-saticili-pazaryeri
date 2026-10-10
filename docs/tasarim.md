@@ -74,12 +74,7 @@ classDiagram
     PercentageDiscount ..|> CouponStrategy
     FixedDiscount ..|> CouponStrategy
     OrderRepositoryInterface ..> Order
-    Order *-- OrderItem
-    ```
-## 3. Sıralama Diyagramı
-### 3. Bölüm İçin Kopyalanacak Metin (Sıralama Diyagramı):
-```text
-```mermaid
+Order *-- OrderItem
 sequenceDiagram
     participant T as Tarayıcı
     participant C as CheckoutController
