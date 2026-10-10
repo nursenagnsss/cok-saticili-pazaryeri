@@ -1,7 +1,6 @@
 # Çok Satıcılı Pazaryeri - Tasarım Belgesi
 
 ## 1. Mimari
-(Katman tablosu buraya gelecek)
 **Klasör Yapımız:**
 `public`, `src/Controller`, `src/Service`, `src/Repository`, `src/Model`, `views`
 
@@ -16,16 +15,16 @@
 | **View** | HTML'i gösterir | Hesap yapmaz, veri çekmez | views/cart/index.php |
 
 ## 2. Sınıf Diyagramı
-(Sınıf diyagramı kodu buraya gelecek)
+
 
 ## 3. Sıralama Diyagramı
-(Sıralama diyagramı kodu buraya gelecek)
+
 
 ## 4. ER Diyagramı
-(Veritabanı çizimi buraya gelecek)
+
 
 ## 5. Tasarım Desenleri
-(Tasarım desenleri buraya gelecek)
+
 **1. Repository Deseni (Zorunlu Desen)**
 *   **Problem:** Veritabanı sorgularının kodun her yerine dağılması ve yönetimin zorlaşması.
 *   **Desen:** Repository: `OrderRepositoryInterface` arayüzü ve `MySqlOrderRepository` sınıfı.
@@ -39,13 +38,13 @@
 *   **Neden:** Yeni bir indirim türü (örneğin kategoriye özel indirim) eklendiğinde mevcut kodlara hiç dokunmadan sadece yeni bir kural sınıfı ekleyebilmek için.
 
 ## 6. Arayüz
-(Ekran taslakları buraya eklenecek)
+
 
 ## 7. Riskler
-(Risk tablosu buraya gelecek)
+
 
 ## 8. Plan
-(GitHub Backlog linki buraya eklenecek)
+
 | Risk | Olasılık | Etki | Önlem |
 | :--- | :--- | :--- | :--- |
 | **İki alıcının son kalan 1 ürünü aynı anda almaya çalışması (Stok Yarış Durumu)** | Yüksek | Yüksek | PDO transaction ve FOR UPDATE kullanarak satın alma anında stok satırını kilitlemek. |
