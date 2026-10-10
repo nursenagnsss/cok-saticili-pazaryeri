@@ -15,7 +15,6 @@
 | **View** | HTML'i gösterir | Hesap yapmaz, veri çekmez | views/cart/index.php |
 
 ## 2. Sınıf Diyagramı
-## 2. Sınıf Diyagramı
 
 ```mermaid
 classDiagram
