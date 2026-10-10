@@ -81,6 +81,7 @@ sequenceDiagram
     participant S as CheckoutService
     participant R as Repository
 
+
     T->>C: POST /siparis-tamamla
     C->>S: processCheckout(userId)
     S->>R: FOR UPDATE ile stok kilitle ve adet kontrol et
