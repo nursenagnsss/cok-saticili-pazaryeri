@@ -201,7 +201,88 @@ flowchart LR
     A --> YP[Yönetici Paneli - Yalnızca Yöneticiler]
     YP --> K[Kategori/Kupon Yönetimi]
 ```
-*(Not: Çizdiğiniz 5 sayfanın ekran taslağı resimlerini buraya eklemelisiniz)*
+
+### 1. Ana Sayfa (Ürünler)
+```text
++---------------------------------------------------+
+| [Logo]   [Arama Çubuğu...]   [Giriş] [Sepetim (2)]|
++---------------------------------------------------+
+| Kategoriler: Elektronik | Giyim | Kozmetik | Spor |
++---------------------------------------------------+
+|                                                   |
+|  +---------+   +---------+   +---------+          |
+|  | [Resim] |   | [Resim] |   | [Resim] |          |
+|  | Ürün 1  |   | Ürün 2  |   | Ürün 3  |          |
+|  | 100 TL  |   | 250 TL  |   | 50 TL   |          |
+|  | [Ekle]  |   | [Ekle]  |   | [Ekle]  |          |
+|  +---------+   +---------+   +---------+          |
+|                                                   |
++---------------------------------------------------+
+
++---------------------------------------------------+
+| [Logo]                              [Sepetim (2)] |
++---------------------------------------------------+
+| SEPETİNİZ                                         |
+| ------------------------------------------------- |
+| Satıcı: Ahmet'in Mağazası                         |
+| [Resim] Ürün 1      2 Adet    200 TL   [Sil]      |
+|                                                   |
+| Satıcı: Teknolojik Ev                             |
+| [Resim] Ürün 2      1 Adet    250 TL   [Sil]      |
+| ------------------------------------------------- |
+| İndirim Kodu: [________] [Uygula]                 |
+| Toplam Tutar: 450 TL                              |
+|                                                   |
+|                  [Siparişi Tamamla ->]            |
++---------------------------------------------------+
+
++---------------------------------------------------+
+| [Logo]                         Güvenli Ödeme [X]  |
++---------------------------------------------------+
+| 1. TESLİMAT ADRESİ                                |
+| [Ev Adresim - Gümüşhane Merkez...]   [Değiştir]   |
+|                                                   |
+| 2. ÖDEME BİLGİLERİ                                |
+| Kart Üzerindeki İsim: [_________________]         |
+| Kart Numarası:        [_________________]         |
+| SKT: [__/__]  CVV: [___]                          |
+|                                                   |
+| Özet: 2 Ürün, Toplam 450 TL                       |
+|                                                   |
+|                      [ÖDEMEYİ YAP VE BİTİR]       |
++---------------------------------------------------+
+
++---------------------------------------------------+
+| [Logo] SATICI PANELİ         [Çıkış] [Mağazam]    |
++---------------------------------------------------+
+| [Menü]    | YENİ ÜRÜN EKLE                        |
+| Ana Sayfa | Ürün Adı: [_________________]         |
+| Siparişler| Kategori: [v Elektronik     ]         |
+| Ürünler   | Fiyat:    [________] TL               |
+| Raporlar  | Stok:     [________] Adet             |
+|           |                                       |
+|           | [Ürünü Kaydet]                        |
+|           |                                       |
+|           | MEVCUT ÜRÜNLER                        |
+|           | - Ürün 1 (Stok: 50) [Düzenle]         |
+|           | - Ürün X (Stok: 0)  [Düzenle]         |
++---------------------------------------------------+
+
++---------------------------------------------------+
+| [Logo] YÖNETİCİ PANELİ (ADMIN)       [Çıkış]      |
++---------------------------------------------------+
+| [Menü]    | SİSTEM ÖZETİ                          |
+| Kullanıcı | Toplam Satıcı: 12                   |
+| Satıcılar | Toplam Alıcı: 500                   |
+| Kuponlar  |                                       |
+| Şikayetler| KUPON YÖNETİMİ                        |
+|           | Yeni Kupon Kodu: [_________]          |
+|           | İndirim Oranı:   [%_______]           |
+|           | [Kupon Oluştur]                       |
+|           |                                       |
+|           | ONAY BEKLEYEN SATICILAR               |
+|           | - Mağaza Y (Belgeler Eksik) [Onayla]  |
++---------------------------------------------------+
 
 ## 7. Riskler
 | Risk | Olasılık | Etki | Önlem |
