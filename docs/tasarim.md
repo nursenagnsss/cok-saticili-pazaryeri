@@ -284,6 +284,8 @@ flowchart LR
 |           | - Mağaza Y (Belgeler Eksik) [Onayla]  |
 +---------------------------------------------------+
 
+```
+
 ## 7. Riskler
 | Risk | Olasılık | Etki | Önlem |
 | :--- | :--- | :--- | :--- |
