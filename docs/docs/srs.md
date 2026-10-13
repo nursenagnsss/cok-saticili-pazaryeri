@@ -43,6 +43,7 @@ flowchart LR
     Satici --> UC3
     Yonetici --> UC1
     Yonetici --> UC4
+```
 ## 4. Kullanıcı Hikayeleri (User Stories)
 1. **Ziyaretçi olarak**, sisteme kayıt olabilmek istiyorum, böylece alıcı veya satıcı profili oluşturabilirim.
 2. **Kullanıcı olarak**, şifremi unuttuğumda sıfırlama talebinde bulunmak istiyorum, böylece hesabıma tekrar erişebilirim.
@@ -81,4 +82,4 @@ flowchart LR
 - **NFR04 (Kapasite/Ölçeklenebilirlik):** Sistem, aynı anda (eşzamanlı) en az 200 aktif kullanıcının sepete ürün ekleme veya katalogda gezinme isteğini, sunucu yanıt süresi 4 saniyeyi geçmeden karşılayabilmelidir.
 - **NFR05 (Kullanılabilirlik):** Yeni üye olmuş bir alıcının aradığı ürünü bulması, sepete atması ve ödeme sayfasına ulaşması süreci, ana sayfadan itibaren en fazla 4 tıklama ile tamamlanabilmelidir.
 
-
+---
