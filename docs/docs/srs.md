@@ -83,3 +83,21 @@ flowchart LR
 - **NFR05 (Kullanılabilirlik):** Yeni üye olmuş bir alıcının aradığı ürünü bulması, sepete atması ve ödeme sayfasına ulaşması süreci, ana sayfadan itibaren en fazla 4 tıklama ile tamamlanabilmelidir.
 
 ---
+## 7. WEİGER Önceliklendirme Matrisi (Wiegers Matrix)
+
+**Göreceli Ağırlıklar (Relative Weight):** Fayda (1), Ceza (1), Maliyet (1), Risk (1)
+
+| Özellik (Feature) | Relative Benefit | Relative Penalty | Total Value | Value % | Relative Cost | Cost % | Relative Risk | Risk % | Priority |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **FR07 (Stok Kilit)** | 9 | 9 | 18 | 12.68 | 7 | 12.73 | 8 | 16.33 | 0.44 |
+| **FR09 (Sepet Bölme)** | 8 | 6 | 14 | 9.86 | 6 | 10.91 | 5 | 10.20 | 0.47 |
+| **FR05 (Sepete Ekleme)** | 8 | 7 | 15 | 10.56 | 5 | 9.09 | 4 | 8.16 | 0.61 |
+| **FR04 (Satıcı Ürün)** | 7 | 8 | 15 | 10.56 | 5 | 9.09 | 3 | 6.12 | 0.69 |
+| **FR03 (Katalog/Arama)** | 7 | 6 | 13 | 9.15 | 3 | 5.45 | 2 | 4.08 | 0.96 |
+| **FR06 (Kupon Sistemi)** | 6 | 3 | 9 | 6.34 | 4 | 7.27 | 3 | 6.12 | 0.47 |
+| **NFR02 (Race Cond.)** | 9 | 9 | 18 | 12.68 | 8 | 14.55 | 9 | 18.37 | 0.39 |
+| **NFR03 (Güvenlik)** | 8 | 9 | 17 | 11.97 | 4 | 7.27 | 5 | 10.20 | 0.69 |
+| **NFR01 (Performans)** | 6 | 5 | 11 | 7.75 | 6 | 10.91 | 4 | 8.16 | 0.41 |
+| **NFR04 (Ölçek)** | 7 | 5 | 12 | 8.45 | 7 | 12.73 | 6 | 12.24 | 0.34 |
+| **TOTAL** | **75** | **67** | **142** | **100** | **55** | **100** | **49** | **100** | **5.47** |
+---
