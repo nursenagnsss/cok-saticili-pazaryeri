@@ -42,40 +42,4 @@ flowchart LR
     Satici --> UC1
     Satici --> UC3
     Yonetici --> UC1
-   Yonetici --> UC4
-
-4. Kullanıcı Hikayeleri (User Stories)
-Ziyaretçi olarak, sisteme kayıt olabilmek istiyorum, böylece alıcı veya satıcı profili oluşturabilirim.
-Kullanıcı olarak, şifremi unuttuğumda sıfırlama talebinde bulunmak istiyorum, böylece hesabıma tekrar erişebilirim.
-Alıcı olarak, ana sayfada ürün ismine göre arama yapmak istiyorum, böylece aradığım ürüne hızlıca ulaşabilirim.
-Alıcı olarak, ürünleri kategorilere göre filtrelemek istiyorum, böylece sadece ilgilendiğim türdeki ürünleri görebilirim.
-Alıcı olarak, beğendiğim bir ürünü sepetime eklemek istiyorum, böylece satın alma adımına geçebilirim.
-Alıcı olarak, sepetimdeki bir ürünün miktarını artırıp azaltmak istiyorum, böylece alacağım adedi güncelleyebilirim.
-Alıcı olarak, farklı satıcılardan seçtiğim ürünlerin ödemesini tek seferde yapmak istiyorum, böylece zaman kazanabilirim.
-Alıcı olarak, geçmiş siparişlerimi profilimde görmek istiyorum, böylece daha önce neler aldığımı takip edebilirim.
-Satıcı olarak, sisteme yeni bir ürün (isim, fiyat, açıklama, stok) eklemek istiyorum, böylece müşterilere satış yapabilirim.
-Satıcı olarak, mağazamdaki bir ürünün stok miktarını güncellemek istiyorum, böylece envanterimi doğru tutabilirim.
-Satıcı olarak, sadece benim mağazama gelen siparişleri bir listede görmek istiyorum, böylece kargolama sürecini yönetebilirim.
-Satıcı olarak, hazırladığım siparişin durumunu "Kargolandı" olarak değiştirmek istiyorum, böylece müşteri bilgilenebilir.
-Yönetici olarak, sisteme yeni bir ana kategori eklemek istiyorum, böylece ürünler doğru sınıflandırılabilir.
-Yönetici olarak, sisteme yüzdelik veya sabit tutarlı indirim kuponları tanımlamak istiyorum, böylece kampanyalar düzenleyebilirim.
-Alıcı olarak, ödeme adımında elimdeki kupon kodunu girmek istiyorum, böylece sepet toplamında indirim kazanabilirim.
-5. Fonksiyonel Gereksinimler (FR)
-FR01: Sistem, kullanıcı kayıtlarında e-posta formatı doğrulaması yapmalı ve şifreleri veritabanına bcrypt ile hashleyerek kaydetmelidir.
-FR02: Kullanıcı girişi başarılı olduğunda sistem JWT (JSON Web Token) veya session oluşturarak kullanıcının rolünü (Alıcı/Satıcı/Admin) yetkilendirmelidir.
-FR03: Ziyaretçiler sisteme giriş yapmadan ürünlerin detaylarını ve kategorileri görüntüleyebilmelidir.
-FR04: Satıcılar sadece "kendi oluşturdukları" ürünler üzerinde Düzenleme ve Silme (CRUD) işlemi yapabilmelidir.
-FR05: Alıcı sepete ürün eklediğinde, sistem kullanıcının talep ettiği miktar ile veritabanındaki güncel stoku karşılaştırmalıdır.
-FR06: Kullanıcı geçerli bir indirim kuponu girdiğinde sistem, indirim algoritmasını (Strategy Pattern) tetikleyerek yeni sepet tutarını hesaplamalıdır.
-FR07: Ödeme onayı verildiği milisaniyede, sistem sepet içindeki ürünlerin stoklarını "FOR UPDATE" komutu ile veritabanı seviyesinde kilitlemelidir (Pessimistic Lock).
-FR08: Ödeme anında stok yetersizliği tespit edilirse, sistem işlemi durdurmalı (Rollback) ve kullanıcıya "Stok yetersiz" uyarısı göstermelidir.
-FR09: Ödeme başarılı olduğunda, sistem sepetteki farklı satıcılara ait ürünleri gruplayarak veritabanında satıcı bazlı ayrı "Alt Siparişler" (Sub-Orders) oluşturmalıdır.
-FR10: Başarılı sipariş sonrası sistem, satılan ürünlerin ilgili miktarını veritabanındaki stoktan kalıcı olarak düşmelidir.
-FR11: Yönetici paneli, sistemdeki tüm kayıtlı satıcıların listesini ve durumlarını görüntüleyebilmelidir.
-FR12: Ürün ekleme formunda, ürün fiyatı ve stok miktarı verisinin 0'dan büyük bir sayısal değer olması sistem tarafından doğrulanmalıdır.
-6. Ölçülebilir Fonksiyonel Olmayan Gereksinimler (NFR)
-NFR01 (Performans): Sistem, ana sayfadaki ürün listeleme sorgularını normal yük altında %95 oranında en fazla 2 saniye (2000 ms) içerisinde yükleyebilmelidir.
-NFR02 (Güvenilirlik ve Bütünlük): Eşzamanlı sipariş oluşturma (Race Condition) testlerinde, sistemin hatalı/eksi (-) stoka düşme oranı kesinlikle %0 (Sıfır) olmalı; hatalı işlemler %100 oranında geri alınmalıdır (Rollback).
-NFR03 (Güvenlik): Veritabanı sızıntılarına karşı sistemdeki kullanıcı şifrelerinin %100'ü düz metin (plain text) yerine güçlü şifreleme algoritmalarıyla korunmalıdır.
-NFR04 (Kapasite/Ölçeklenebilirlik): Sistem, aynı anda (eşzamanlı) en az 200 aktif kullanıcının sepete ürün ekleme veya katalogda gezinme isteğini, sunucu yanıt süresi 4 saniyeyi geçmeden karşılayabilmelidir.
-NFR05 (Kullanılabilirlik): Yeni üye olmuş bir alıcının aradığı ürünü bulması, sepete atması ve ödeme sayfasına ulaşması süreci, ana sayfadan itibaren en fazla 4 tıklama ile tamamlanabilmelidir.
+    Yonetici --> UC4
