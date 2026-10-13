@@ -42,7 +42,8 @@ flowchart LR
     Satici --> UC1
     Satici --> UC3
     Yonetici --> UC1
-    Yonetici --> UC4
+   Yonetici --> UC4
+
 4. Kullanıcı Hikayeleri (User Stories)
 Ziyaretçi olarak, sisteme kayıt olabilmek istiyorum, böylece alıcı veya satıcı profili oluşturabilirim.
 Kullanıcı olarak, şifremi unuttuğumda sıfırlama talebinde bulunmak istiyorum, böylece hesabıma tekrar erişebilirim.
