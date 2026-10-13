@@ -101,3 +101,20 @@ flowchart LR
 | **NFR04 (Ölçek)** | 7 | 5 | 12 | 8.45 | 7 | 12.73 | 6 | 12.24 | 0.34 |
 | **TOTAL** | **75** | **67** | **142** | **100** | **55** | **100** | **49** | **100** | **5.47** |
 ---
+## 8. VOLERE Önceliklendirme Matrisi (Volere Matrix)
+
+**Ağırlıklar (Weights):** Müşteri Değeri (%40), İşletme Değeri (%20), Maliyet Minimizasyonu (%10), Uygulama Kolaylığı (%30)
+
+| Özellik (Feature) | Value to Customer (1-10) | % Weight Applied (40) | Value to Business (1-10) | % Weight Applied (20) | Minimise Imp. Cost (1-10) | % Weight Applied (10) | Ease of Imp. (1-10) | % Weight Applied (30) | Priority Rating | Total Weight |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **FR07 (Stok Kilit)** | 9 | 3.6 | 10 | 2.0 | 3 | 0.3 | 3 | 0.9 | **6.8** | |
+| **FR09 (Sepet Bölme)** | 8 | 3.2 | 8 | 1.6 | 4 | 0.4 | 4 | 1.2 | **6.4** | |
+| **FR05 (Sepete Ekleme)** | 9 | 3.6 | 8 | 1.6 | 7 | 0.7 | 8 | 2.4 | **8.3** | |
+| **FR04 (Satıcı Ürün)** | 7 | 2.8 | 9 | 1.8 | 6 | 0.6 | 6 | 1.8 | **7.0** | |
+| **FR03 (Katalog/Arama)** | 8 | 3.2 | 7 | 1.4 | 8 | 0.8 | 7 | 2.1 | **7.5** | |
+| **FR06 (Kupon Sistemi)** | 8 | 3.2 | 8 | 1.6 | 6 | 0.6 | 5 | 1.5 | **6.9** | |
+| **NFR02 (Race Cond.)** | 9 | 3.6 | 10 | 2.0 | 2 | 0.2 | 2 | 0.6 | **6.4** | |
+| **NFR03 (Güvenlik)** | 8 | 3.2 | 10 | 2.0 | 5 | 0.5 | 5 | 1.5 | **7.2** | |
+| **NFR01 (Performans)** | 7 | 2.8 | 8 | 1.6 | 5 | 0.5 | 6 | 1.8 | **6.7** | |
+| **NFR04 (Ölçek)** | 6 | 2.4 | 9 | 1.8 | 3 | 0.3 | 4 | 1.2 | **5.7** | |
+---
