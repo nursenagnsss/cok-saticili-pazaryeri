@@ -118,3 +118,14 @@ flowchart LR
 | **NFR01 (Performans)** | 7 | 2.8 | 8 | 1.6 | 5 | 0.5 | 6 | 1.8 | **6.7** | |
 | **NFR04 (Ölçek)** | 6 | 2.4 | 9 | 1.8 | 3 | 0.3 | 4 | 1.2 | **5.7** | |
 ---
+## 9. VALUE GRAFİĞİ (Gereksinimlerin Değer Yüzdeleri)
+
+Aşağıdaki grafik, sistemdeki gereksinimlerin (FR ve NFR) projenin toplam değerine yüzdelik (%) olarak ne kadar katkı sağladığını göstermektedir.
+
+```mermaid
+xychart-beta
+    title "VALUE GRAFİĞİ"
+    x-axis ["FR07", "FR09", "FR05", "FR04", "FR03", "FR06", "NFR02", "NFR03", "NFR01", "NFR04"]
+    y-axis "Value (%)" 0 --> 15
+    bar [13, 10, 11, 11, 9, 6, 13, 12, 8, 8]
+```
