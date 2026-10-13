@@ -43,3 +43,4 @@ flowchart LR
     Satici --> UC3
     Yonetici --> UC1
     Yonetici --> UC4
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/11be5e2f-24a2-4e1e-8aa4-7ca025a1ad25" />
