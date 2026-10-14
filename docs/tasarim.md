@@ -272,8 +272,8 @@ flowchart LR
 | [Logo] YÖNETİCİ PANELİ (ADMIN)       [Çıkış]      |
 +---------------------------------------------------+
 | [Menü]    | SİSTEM ÖZETİ                          |
-| Kullanıcı | Toplam Satıcı: 12                   |
-| Satıcılar | Toplam Alıcı: 500                   |
+| Kullanıcı | Toplam Satıcı: 12                     |
+| Satıcılar | Toplam Alıcı: 500                     |
 | Kuponlar  |                                       |
 | Şikayetler| KUPON YÖNETİMİ                        |
 |           | Yeni Kupon Kodu: [_________]          |
