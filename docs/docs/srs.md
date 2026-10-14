@@ -130,7 +130,7 @@ xychart-beta
     y-axis "Value (%)" 0 --> 15
     bar [13, 10, 11, 11, 9, 6, 13, 12, 8, 8]
 ```
-## 13. COST GRAFİĞİ (Gereksinimlerin Maliyet Yüzdeleri)
+## 10. COST GRAFİĞİ (Gereksinimlerin Maliyet Yüzdeleri)
 
 Aşağıdaki grafik, sistemdeki gereksinimlerin (FR ve NFR) projeye getirdiği geliştirme maliyetini (zaman ve teknik zorluk) yüzdelik (%) olarak göstermektedir.
 
