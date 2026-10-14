@@ -83,3 +83,61 @@ flowchart LR
 - **NFR05 (Kullanılabilirlik):** Yeni üye olmuş bir alıcının aradığı ürünü bulması, sepete atması ve ödeme sayfasına ulaşması süreci, ana sayfadan itibaren en fazla 4 tıklama ile tamamlanabilmelidir.
 
 ---
+
+## 7. WEİGER Önceliklendirme Matrisi (Wiegers Matrix)
+
+**Göreceli Ağırlıklar (Relative Weight):** Fayda (1), Ceza (1), Maliyet (1), Risk (1)
+
+| Özellik (Feature) | Relative Benefit | Relative Penalty | Total Value | Value % | Relative Cost | Cost % | Relative Risk | Risk % | Priority |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **FR07 (Stok Kilit)** | 9 | 9 | 18 | 12.68 | 7 | 12.73 | 8 | 16.33 | 0.44 |
+| **FR09 (Sepet Bölme)** | 8 | 6 | 14 | 9.86 | 6 | 10.91 | 5 | 10.20 | 0.47 |
+| **FR05 (Sepete Ekleme)** | 8 | 7 | 15 | 10.56 | 5 | 9.09 | 4 | 8.16 | 0.61 |
+| **FR04 (Satıcı Ürün)** | 7 | 8 | 15 | 10.56 | 5 | 9.09 | 3 | 6.12 | 0.69 |
+| **FR03 (Katalog/Arama)** | 7 | 6 | 13 | 9.15 | 3 | 5.45 | 2 | 4.08 | 0.96 |
+| **FR06 (Kupon Sistemi)** | 6 | 3 | 9 | 6.34 | 4 | 7.27 | 3 | 6.12 | 0.47 |
+| **NFR02 (Race Cond.)** | 9 | 9 | 18 | 12.68 | 8 | 14.55 | 9 | 18.37 | 0.39 |
+| **NFR03 (Güvenlik)** | 8 | 9 | 17 | 11.97 | 4 | 7.27 | 5 | 10.20 | 0.69 |
+| **NFR01 (Performans)** | 6 | 5 | 11 | 7.75 | 6 | 10.91 | 4 | 8.16 | 0.41 |
+| **NFR04 (Ölçek)** | 7 | 5 | 12 | 8.45 | 7 | 12.73 | 6 | 12.24 | 0.34 |
+| **TOTAL** | **75** | **67** | **142** | **100** | **55** | **100** | **49** | **100** | **5.47** |
+---
+## 8. VOLERE Önceliklendirme Matrisi (Volere Matrix)
+
+**Ağırlıklar (Weights):** Müşteri Değeri (%40), İşletme Değeri (%20), Maliyet Minimizasyonu (%10), Uygulama Kolaylığı (%30)
+
+| Özellik (Feature) | Value to Customer (1-10) | % Weight Applied (40) | Value to Business (1-10) | % Weight Applied (20) | Minimise Imp. Cost (1-10) | % Weight Applied (10) | Ease of Imp. (1-10) | % Weight Applied (30) | Priority Rating | Total Weight |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **FR07 (Stok Kilit)** | 9 | 3.6 | 10 | 2.0 | 3 | 0.3 | 3 | 0.9 | **6.8** | |
+| **FR09 (Sepet Bölme)** | 8 | 3.2 | 8 | 1.6 | 4 | 0.4 | 4 | 1.2 | **6.4** | |
+| **FR05 (Sepete Ekleme)** | 9 | 3.6 | 8 | 1.6 | 7 | 0.7 | 8 | 2.4 | **8.3** | |
+| **FR04 (Satıcı Ürün)** | 7 | 2.8 | 9 | 1.8 | 6 | 0.6 | 6 | 1.8 | **7.0** | |
+| **FR03 (Katalog/Arama)** | 8 | 3.2 | 7 | 1.4 | 8 | 0.8 | 7 | 2.1 | **7.5** | |
+| **FR06 (Kupon Sistemi)** | 8 | 3.2 | 8 | 1.6 | 6 | 0.6 | 5 | 1.5 | **6.9** | |
+| **NFR02 (Race Cond.)** | 9 | 3.6 | 10 | 2.0 | 2 | 0.2 | 2 | 0.6 | **6.4** | |
+| **NFR03 (Güvenlik)** | 8 | 3.2 | 10 | 2.0 | 5 | 0.5 | 5 | 1.5 | **7.2** | |
+| **NFR01 (Performans)** | 7 | 2.8 | 8 | 1.6 | 5 | 0.5 | 6 | 1.8 | **6.7** | |
+| **NFR04 (Ölçek)** | 6 | 2.4 | 9 | 1.8 | 3 | 0.3 | 4 | 1.2 | **5.7** | |
+---
+## 9. VALUE GRAFİĞİ (Gereksinimlerin Değer Yüzdeleri)
+
+Aşağıdaki grafik, sistemdeki gereksinimlerin (FR ve NFR) projenin toplam değerine yüzdelik (%) olarak ne kadar katkı sağladığını göstermektedir.
+
+```mermaid
+xychart-beta
+    title "VALUE GRAFİĞİ"
+    x-axis ["FR07", "FR09", "FR05", "FR04", "FR03", "FR06", "NFR02", "NFR03", "NFR01", "NFR04"]
+    y-axis "Value (%)" 0 --> 15
+    bar [13, 10, 11, 11, 9, 6, 13, 12, 8, 8]
+```
+## 13. COST GRAFİĞİ (Gereksinimlerin Maliyet Yüzdeleri)
+
+Aşağıdaki grafik, sistemdeki gereksinimlerin (FR ve NFR) projeye getirdiği geliştirme maliyetini (zaman ve teknik zorluk) yüzdelik (%) olarak göstermektedir.
+
+```mermaid
+xychart-beta
+    title "COST GRAFİĞİ"
+    x-axis ["FR07", "FR09", "FR05", "FR04", "FR03", "FR06", "NFR02", "NFR03", "NFR01", "NFR04"]
+    y-axis "Cost (%)" 0 --> 20
+    bar [13, 11, 9, 9, 5, 7, 15, 7, 11, 13]
+```
