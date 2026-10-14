@@ -298,4 +298,4 @@ flowchart LR
 
 ## 8. Plan
 **Proje Backlog Panomuz:**
-[Buradaki yazıyı silip, GitHub Projects sekmesinden oluşturduğunuz panonun linkini yapıştırın]
+https://github.com/users/nursenagnsss/projects/3
