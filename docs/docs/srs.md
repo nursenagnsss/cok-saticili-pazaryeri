@@ -141,3 +141,43 @@ xychart-beta
     y-axis "Cost (%)" 0 --> 20
     bar [13, 11, 9, 9, 5, 7, 15, 7, 11, 13]
 ```
+## 11. İzlenebilirlik ve Analiz Matrisleri (Traceability Matrix)
+
+Gereksinimlerin sistem içinde nasıl birbirine bağlandığını, hangi kullanıcı hikayesinin hangi fonksiyonel kuralı (FR) tetiklediğini ve hangi fonksiyonun hangi güvenlik/performans (NFR) kuralına tabi olduğunu gösteren izlenebilirlik matrisleri aşağıdadır.
+
+### 11.1 Kullanıcı Hikayesi (US) - Fonksiyonel Gereksinim (FR) Matrisi
+Hangi kullanıcı hikayesinin (User Story), sistemdeki hangi Fonksiyonel Gereksinimi (FR) karşıladığını gösterir. *(X: Doğrudan İlişkili)*
+
+| Kullanıcı Hikayeleri (US) | FR01 | FR02 | FR03 | FR04 | FR05 | FR06 | FR07 | FR08 | FR09 | FR10 | FR11 | FR12 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **US-01 (Kayıt/Üyelik)** | X | X | | | | | | | | | | |
+| **US-03/04 (Arama & Filtre)** | | | X | | | | | | | | | |
+| **US-05/06 (Sepet İşlemleri)**| | | | | X | | | | | | | |
+| **US-07 (Çoklu Ödeme)** | | | | | | | X | X | X | | | |
+| **US-09/10 (Satıcı Ürün)** | | | | X | | | | | | | | X |
+| **US-11/12 (Sipariş Takibi)** | | | | | | | | | X | X | | |
+| **US-13 (Admin Kategori)** | | | | | | | | | | | X | |
+| **US-14/15 (Kupon Sistemi)** | | | | | | X | | | | | | |
+
+### 11.2 FR - NFR İzlenebilirlik Matrisi
+Sistemdeki fonksiyonların (FR), hangi performans, güvenlik ve bütünlük kurallarına (NFR) uymak zorunda olduğunu gösterir.
+
+| Fonksiyonel Gereksinimler (FR) | NFR01 (Hız/Performans) | NFR02 (Stok Bütünlüğü) | NFR03 (Güvenlik) | NFR04 (Ölçeklenebilirlik) | NFR05 (Kullanılabilirlik) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **FR01/FR02 (Giriş & Şifre)** | | | X | | |
+| **FR03 (Katalog Görüntüleme)**| X | | | X | X |
+| **FR05 (Sepete Ekleme)** | | | | X | X |
+| **FR06 (Kupon Uygulama)** | X | | | | |
+| **FR07 (Stok Kilitleme)** | | X | | | |
+| **FR08 (Rollback/İptal)** | | X | | | |
+| **FR09 (Alt Siparişe Bölme)** | | X | | | |
+
+### 11.3 NFR Matrisi ve Volere Önceliklendirmesi
+Temel sistem gereksinimlerinin müşteri ve işletme değerine göre öncelik tablosu.
+
+| Özellik Modülü | Bağlı Olduğu NFR | Müşteri Değeri | İşletme Değeri | Maliyet Zorluğu | Öncelik Skoru | Durum |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Sepet ve Checkout** | NFR04, NFR05 | 9 | 9 | 4 | **Yüksek** | Mutlak (MUST) |
+| **Stok Yönetimi (Kilit)**| NFR02 | 8 | 10 | 8 | **Kritik** | Mutlak (MUST) |
+| **Kullanıcı Güvenliği** | NFR03 | 9 | 9 | 3 | **Yüksek** | Mutlak (MUST) |
+| **İndirim Stratejisi** | NFR01 | 7 | 8 | 5 | **Orta** | Planlanan (PLAN) |
