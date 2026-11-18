@@ -1,0 +1,7 @@
+/vendor/
+/storage/*.json
+/storage/*.tmp
+/storage/*.lock
+/storage/logs/*.log
+/public/uploads/products/*
+!/public/uploads/products/.gitkeep
