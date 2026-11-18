@@ -28,7 +28,7 @@ Kuponlar: `HOSGELDIN10` (%10), `INDIRIM50` (50 ₺ sabit).
 ```bash
 vendor/bin/phpunit
 ```
-E�zamanlılık gösterimi (6 süreç, 1 ürün): `php bin/seed.php && php bin/race-demo.php` → tam bir başarı, stok 0.
+Eşzamanlılık gösterimi (6 süreç, 1 ürün): `php bin/seed.php && php bin/race-demo.php` → tam bir başarı, stok 0.
 
 ## Mimari
 `public/index.php` (tek giriş) → `Router` → `Controller` → `Service` → `Repository` (arayüz) → `Json*Repository` → `JsonStore`.
